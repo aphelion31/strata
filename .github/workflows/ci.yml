@@ -1,0 +1,37 @@
+# Purpose: CI for Strata web UI: install, build and lint the rclone-web fork in web/.
+# Caller: GitHub Actions on push and pull_request to master and develop.
+# Dependencies: Node 22, npm, Biome (web/biome.json).
+# Main functions: Install, build (tsc + vite), lint with Biome.
+# Side effects: None on the repository; uses the GitHub Actions npm cache.
+
+name: ci
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Build and lint web
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Lint
+        run: npx biome check src
