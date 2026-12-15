@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}New Mount | Strata{% endblock %}
+{% block content %}
+{# MountsNew.tsx: PageHeader with Reset, then the source card, the option groups and the footer. #}
+<div class="page">
+  <section class="page-header">
+    <div>
+      <h1>New Mount</h1>
+      <p>Create a new mount from one of your configured remotes.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn" data-variant="outline" data-size="lg" href="{{ shell.base }}/mounts/new">Reset</a>
+    </div>
+  </section>
+  <div class="page-content">
+    <div class="stack">
+      {% if !failed.is_empty() %}
+      <div class="alert" data-variant="destructive" role="alert">
+        <h2>Unable to load mount dependencies</h2>
+        <section>
+          <ul>
+            {% for entry in failed %}
+            <li>{{ entry }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        <a class="btn" data-variant="outline" data-size="xs" href="{{ shell.base }}/mounts/new">Retry</a>
+      </div>
+      {% else %}
+      <form id="mount-form" class="stack" hx-post="{{ shell.base }}/mounts/new" hx-disabled-elt="find button[type=submit]">
+        <div class="card">
+          <header>
+            <h2 class="card-title">Source and Destination</h2>
+            <p class="card-description">Choose a remote source, optional subpath, and local mount point.</p>
+          </header>
+          <section class="stack">
+            <div role="group" class="field">
+              <label for="remote">Remote</label>
+              <select class="select" id="remote" name="remote" required>
+                <option value="">Select remote</option>
+                {% for remote in remotes %}
+                <option value="{{ remote.name }}"{% if remote.selected %} selected{% endif %}>{{ remote.name }}</option>
+                {% endfor %}
+              </select>
+              {% if remotes.is_empty() %}<p class="hint">No remotes found.</p>{% else %}<p class="hint hint-destructive">Remote is required.</p>{% endif %}
+            </div>
+            <div role="group" class="field">
+              <label for="subpath">source subpath</label>
+              <input class="input mono" id="subpath" name="subpath" value="{{ subpath }}" placeholder="Optional path inside the remote" autocomplete="off" spellcheck="false">
+              <p class="hint">Leave empty to mount the remote root.</p>
+            </div>
+            <div role="group" class="field">
+              <label for="mount-point">mount point</label>
+              <input class="input mono" id="mount-point" name="mount_point" value="{{ mount_point }}" placeholder="/path/to/mount, X: or * on Windows to assign a new drive letter" required autocomplete="off" spellcheck="false">
+              <p class="hint hint-destructive">Mount point is required.</p>
+            </div>
+            <div role="group" class="field">
+              <label for="mount-type">mount type</label>
+              {% if mount_types.is_empty() %}
+              <input class="input" id="mount-type" name="mount_type" placeholder="Optional mount type override" autocomplete="off" spellcheck="false">
+              {% else %}
+              <select class="select" id="mount-type" name="mount_type" required>
+                {% for kind in mount_types %}
+                <option value="{{ kind.name }}"{% if kind.selected %} selected{% endif %}>{{ kind.name }}</option>
+                {% endfor %}
+              </select>
+              {% endif %}
+            </div>
+          </section>
+        </div>
+
+        {% if remotes.is_empty() %}
+        <div class="alert">
+          <h2>No remotes found</h2>
+          <section>Create a remote first, then return to this page to start a mount.</section>
+          <a class="btn" data-variant="outline" data-size="xs" href="{{ shell.base }}/remotes/new">Create Remote</a>
+        </div>
+        {% else %}
+        {% for group in groups %}{{ group|safe }}{% endfor %}
+        {% endif %}
+
+        <div class="form-footer">
+          <a class="btn" data-variant="ghost" href="{{ shell.base }}/mounts">Cancel</a>
+          <button type="submit" class="btn"{% if remotes.is_empty() %} disabled{% endif %}>Create Mount</button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

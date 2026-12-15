@@ -1,0 +1,23 @@
+{# One option, as OptionField renders it. Shared by every form that lists backend options. #}
+{% if field.is_bool %}
+<div class="field" role="group">
+  <label class="label" for="{{ field.id }}">
+    <input type="checkbox" class="input" id="{{ field.id }}" name="{{ field.name }}" value="true"{% if field.checked %} checked{% endif %}>
+    <span>
+      <span>{{ field.title }}</span>
+      {% if !field.description.is_empty() %}<span class="hint">{{ field.description }}</span>{% endif %}
+    </span>
+  </label>
+</div>
+{% else %}
+<div class="field">
+  <label for="{{ field.id }}">{{ field.title }}</label>
+  <input class="input" id="{{ field.id }}" name="{{ field.name }}" type="{% if field.password %}password{% else %}text{% endif %}" value="{{ field.value }}" placeholder="{{ field.placeholder }}"{% if field.required %} required{% endif %}{% if !field.examples.is_empty() %} list="{{ field.list_id }}"{% endif %} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"{% if field.refresh %}{% if let Some(r) = refresh %} hx-get="{{ r.url }}" hx-trigger="change" hx-include="closest form" hx-target="{{ r.target }}"{% endif %}{% endif %}>
+  {% if !field.examples.is_empty() %}
+  <datalist id="{{ field.list_id }}">
+    {% for (value, help) in field.examples %}<option value="{{ value }}">{{ help }}</option>{% endfor %}
+  </datalist>
+  {% endif %}
+  {% if !field.description.is_empty() %}<p class="hint">{{ field.description }}</p>{% endif %}
+</div>
+{% endif %}

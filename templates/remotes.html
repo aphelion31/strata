@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Remotes | Strata{% endblock %}
+{% block content %}
+<div class="page">
+  <section class="page-header">
+    <div>
+      <h1>Remotes</h1>
+      <p>Manage connected storage remotes and monitor usage.</p>
+    </div>
+    <div class="page-actions">
+      <input class="input remote-search" id="remotes-search" type="search" name="q" value="{{ query }}" placeholder="Search by name or type" aria-label="Search by name or type" autocomplete="off" spellcheck="false" hx-get="{{ shell.base }}/remotes/list" hx-trigger="input changed delay:300ms, search" hx-target="#remotes-table" hx-swap="outerHTML">
+      <a class="btn" data-size="lg" href="{{ shell.base }}/remotes/new">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        Add New Remote
+      </a>
+      <button type="button" class="btn" data-variant="outline" aria-label="Refresh" hx-get="{{ shell.base }}/remotes/list" hx-include="#remotes-search" hx-target="#remotes-table" hx-swap="outerHTML">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Refresh
+      </button>
+    </div>
+  </section>
+  <div class="page-content">
+    {{ table|safe }}
+  </div>
+</div>
+{% if !notice.is_empty() %}<p id="remotes-notice" hidden data-message="{{ notice }}"></p>{% endif %}
+{% endblock %}

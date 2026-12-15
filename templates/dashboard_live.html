@@ -1,0 +1,100 @@
+{# Live cards: polled every 3 s. The poll pauses while an attention list is open, so it does not close under the reader. #}
+<div id="dashboard-live" class="dashboard-live" hx-get="{{ base }}/dashboard/live" hx-trigger="every 3s" hx-swap="outerHTML">
+  <section class="metric-grid">
+    {% for card in cards %}
+    <div class="card metric{% if card.attention.is_some() %} metric-attention{% endif %}">
+      <header class="metric-head">
+        <div class="metric-title">
+          <p class="metric-label">{{ card.title }}</p>
+          <h2 class="metric-value">{% if card.error %}--{% else %}{{ card.value }}{% endif %}</h2>
+        </div>
+        <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ card.icon|safe }}</svg></div>
+      </header>
+      <section class="metric-body">
+        {% if card.error %}
+        <p class="quiet">Refresh to retry.</p>
+        {% else if let Some(attention) = card.attention %}
+        <div class="popover">
+          <button type="button" class="btn attention-trigger" data-variant="secondary" data-size="sm" aria-controls="attention-{{ card.title|lower }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ alert_svg|safe }}</svg>
+            Needs attention
+          </button>
+          <div id="attention-{{ card.title|lower }}" data-popover aria-hidden="true" class="attention-list">
+            <p class="attention-heading">{{ attention.heading }}</p>
+            {% for item in attention.items %}
+            {% if loop.index <= 3 %}
+            <div class="attention-item">
+              <p class="attention-title">{{ item.title }}</p>
+              {% if !item.meta.is_empty() %}<p class="quiet">{{ item.meta }}</p>{% endif %}
+              <p class="quiet">{{ item.description }}</p>
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% if attention.items.len() > 3 %}
+            <p class="quiet">+{{ attention.items.len() - 3 }} more</p>
+            {% endif %}
+          </div>
+        </div>
+        {% else %}
+        <p class="ok"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ check_svg|safe }}</svg>OK</p>
+        {% endif %}
+      </section>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="stats-grid">
+    <div class="card stats-card">
+      <header>
+        <h2>Stats</h2>
+        <p>Global transfer counters.</p>
+      </header>
+      <section>
+        {% match stats %}
+        {% when Some with (s) %}
+        <dl class="stat-tiles">
+          {% for tile in s.tiles %}
+          <div class="stat-tile"><dt>{{ tile.label }}</dt><dd>{{ tile.value }}</dd></div>
+          {% endfor %}
+          <div class="stat-tile stat-wide">
+            <dt>Last Error</dt>
+            <dd>
+              <p class="quiet">{{ s.last_error }}</p>
+              {% if !s.last_error_location.is_empty() %}<p class="quiet small">{{ s.last_error_location }}</p>{% endif %}
+            </dd>
+          </div>
+        </dl>
+        {% when None %}
+        <p class="quiet">Unable to load global stats.</p>
+        {% endmatch %}
+      </section>
+    </div>
+
+    <div class="card about-card">
+      <header>
+        <h2>About</h2>
+        <p>Runtime details and official rclone resources.</p>
+      </header>
+      <section class="stack">
+        {% match about %}
+        {% when Some with (a) %}
+        <div class="about-row"><span class="quiet">Version</span><span class="mono">{{ a.version }}</span></div>
+        <div class="about-row"><span class="quiet">OS</span><span class="mono">{{ a.os }}</span></div>
+        <div class="about-row"><span class="quiet">Arch</span><span class="mono">{{ a.arch }}</span></div>
+        {% when None %}
+        <p class="quiet">Unable to load version information.</p>
+        {% endmatch %}
+        {% for link in links %}
+        <a class="link-row" href="{{ link.href }}" target="_blank" rel="noreferrer">
+          <span class="quiet">{{ link.label }}</span>
+          {% if link.discord %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ discord_svg|safe }}</svg>
+          {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ external_svg|safe }}</svg>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </section>
+    </div>
+  </section>
+</div>

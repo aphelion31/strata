@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Purpose: Reject commits on invalid branch names, directly on develop or master, and staged web/ files that fail Biome.
+# Purpose: Reject commits on invalid branch names, directly on develop or master, and staged Rust files that rustfmt would change.
 # Caller: git, after `git config core.hooksPath .githooks`.
-# Dependencies: scripts/check-branch.sh, git, web/node_modules/.bin/biome (Biome check is skipped when web/ deps are not installed).
+# Dependencies: scripts/check-branch.sh, git, rustfmt (skipped when not installed).
 # Main functions: Hook entry point.
 # Side effects: None.
 set -euo pipefail
@@ -12,15 +12,15 @@ if [[ "$branch" == "develop" || "$branch" == "master" ]] && [[ -z "${GIT_MERGE_H
   exit 1
 fi
 
-# Biome on staged web/ sources only (paths relative to web/).
-if [[ -x web/node_modules/.bin/biome ]]; then
+# rustfmt on staged Rust sources only.
+if command -v rustfmt >/dev/null 2>&1; then
   files=()
   while IFS= read -r file; do
-    [[ -n "$file" ]] && files+=("${file#web/}")
-  done < <(git diff --cached --name-only --diff-filter=ACM -- 'web/*.ts' 'web/*.tsx' 'web/*.js' 'web/*.jsx' 'web/*.json' 'web/*.css')
+    [[ -n "$file" ]] && files+=("$file")
+  done < <(git diff --cached --name-only --diff-filter=ACM -- '*.rs')
   if (( ${#files[@]} > 0 )); then
-    if ! (cd web && ./node_modules/.bin/biome check "${files[@]}"); then
-      echo "✖ Biome check failed on staged web/ files. Fix with: cd web && npx biome check --write <files>" >&2
+    if ! rustfmt --edition 2024 --check "${files[@]}" >/dev/null; then
+      echo "✖ rustfmt would change staged files. Fix with: cargo fmt" >&2
       exit 1
     fi
   fi

@@ -1,0 +1,36 @@
+{# The mount cards. Refresh and eject swap this block; there is no polling, as in the original. #}
+<div id="mounts-live">
+  {% if !live.error.is_empty() %}
+  <div class="alert" data-variant="destructive" role="alert">
+    <h2>Unable to load mounts</h2>
+    <section>{{ live.error }}</section>
+    <button type="button" class="btn" data-variant="outline" data-size="xs" hx-get="{{ live.base }}/mounts/list" hx-target="#mounts-live" hx-swap="outerHTML">Retry</button>
+  </div>
+  {% else if live.mounts.is_empty() %}
+  <div class="empty-state">
+    <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+    <h2>No active mounts</h2>
+    <p>Create a new mount to get started.</p>
+    <a class="btn" data-variant="outline" href="{{ live.base }}/mounts/new">New Mount</a>
+  </div>
+  {% else %}
+  <div class="mount-grid">
+    {% for mount in live.mounts %}
+    <div class="card mount-card">
+      <header class="mount-card-head">
+        <h2>{{ mount.remote }}</h2>
+      </header>
+      <dl class="mount-fields">
+        <div><dt>Source</dt><dd class="mono">{{ mount.source }}</dd></div>
+        <div><dt>Mount Point</dt><dd class="mono">{{ mount.mount_point }}</dd></div>
+        <div><dt>Mounted On</dt><dd class="tabular">{{ mount.mounted_on }}</dd></div>
+        <div><dt>Uptime</dt><dd class="tabular">{{ mount.uptime }}</dd></div>
+      </dl>
+      <footer class="mount-card-foot">
+        <button type="button" class="btn" data-variant="destructive" hx-get="{{ mount.eject_url }}" hx-target="#dialog-root" hx-swap="innerHTML">Eject</button>
+      </footer>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

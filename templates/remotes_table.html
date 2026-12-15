@@ -1,0 +1,61 @@
+{# The remotes table: the page's list, and what search and refresh swap in (outerHTML). #}
+<div id="remotes-table">
+{% if !error.is_empty() %}
+<div class="alert" data-variant="destructive" role="alert">
+  <h2>Unable to load remotes</h2>
+  <p>{{ error }}</p>
+  <button type="button" class="btn" data-variant="outline" data-size="sm" hx-get="{{ base }}/remotes/list" hx-include="#remotes-search" hx-target="#remotes-table" hx-swap="outerHTML">Retry</button>
+</div>
+{% elif empty %}
+<div class="card empty-state">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+  <h2>No remotes configured</h2>
+  <p>Add a new remote to get started.</p>
+  <a class="btn" data-variant="outline" href="{{ base }}/remotes/new">Add New Remote</a>
+</div>
+{% elif !rows.is_empty() %}
+<div class="card">
+  <div class="table-container">
+    <table class="table remotes-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Usage</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr class="remote-row" data-href="{{ row.name_url }}">
+          <td><a class="remote-name" href="{{ row.name_url }}">{{ row.name }}</a></td>
+          <td><span class="mono quiet">{{ row.kind }}</span></td>
+          <td class="usage-cell">
+            {% if row.usage_mode == "load" %}
+            <span hx-get="{{ row.usage_url }}" hx-trigger="load" hx-swap="innerHTML" class="hint">Loading...</span>
+            {% elif row.usage_mode == "check" %}
+            <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Check usage of {{ row.name }}" title="Check usage" hx-get="{{ row.usage_url }}" hx-target="closest td" hx-swap="innerHTML">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </button>
+            {% else %}
+            <span class="mono quiet">--</span>
+            {% endif %}
+          </td>
+          <td class="actions-cell">
+            <div class="row-actions">
+              <a class="btn" data-variant="ghost" data-size="icon-sm" href="{{ row.edit_url }}" aria-label="Edit {{ row.name }}" title="Edit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 8.83a2.5 2.5 0 0 0-3.54-3.54L4.63 18.29 3 21l2.71-1.63z"/></svg>
+              </a>
+              <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Delete {{ row.name }}" title="Delete" hx-get="{{ row.delete_url }}" hx-include="#remotes-search" hx-target="#dialog-root">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+</div>

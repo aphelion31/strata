@@ -1,0 +1,135 @@
+/* Mounts page: one card per active mount, and the empty state. Colours come from app.css tokens. */
+
+.page-actions svg.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.htmx-request > .refresh-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--border);
+  text-align: center;
+}
+
+.empty-state h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.empty-icon {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.mount-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.mount-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mount-card-head {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mount-card-head h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.mount-fields {
+  display: grid;
+  gap: 16px;
+  padding: 16px 24px;
+  flex: 1;
+}
+
+.mount-fields dt {
+  margin-bottom: 6px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.mount-fields dd {
+  font-size: 1rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mount-fields .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mount-card-foot {
+  padding: 0 24px 24px;
+}
+
+.mount-card-foot .btn {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htmx-request > .refresh-icon {
+    animation: none;
+  }
+}
+
+.hint-destructive {
+  color: var(--destructive);
+}
+
+/* The New Mount form: fields spaced as the original, full-width selects, footer on the right.
+   The option groups are <details>: keep them as blocks so a closed group hides its fields. */
+.field + .field {
+  margin-top: 16px;
+}
+
+.field .select,
+.field .input {
+  width: 100%;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

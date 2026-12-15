@@ -1,0 +1,127 @@
+/* remotes page styles. The shared option form styles (options_*.html) live in app.css. */
+
+.remote-search {
+  width: 14rem;
+}
+
+/* Table: uppercase muted headers on a muted band, rows with the original's generous padding. */
+.remotes-table thead th {
+  height: 56px;
+  padding: 0 16px;
+  background: color-mix(in oklch, var(--muted) 40%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.remotes-table thead th:first-child {
+  padding-left: 24px;
+}
+
+.remotes-table tbody td {
+  padding: 24px 16px;
+}
+
+.remotes-table tbody td:first-child {
+  padding-left: 24px;
+}
+
+.remotes-table .mono {
+  font-size: 1rem;
+}
+
+.remotes-table tbody tr:hover {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.remote-row {
+  cursor: pointer;
+}
+
+.remote-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.remote-name:hover {
+  color: var(--primary);
+}
+
+.table th.right,
+.table td.actions-cell {
+  text-align: right;
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.usage {
+  display: grid;
+  gap: 8px;
+  width: 240px;
+  max-width: 100%;
+}
+
+.usage-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+  transition: width 150ms;
+}
+
+.usage[data-full] .meter > span {
+  background: var(--destructive);
+}
+
+.usage-warning,
+.usage-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.usage-warning {
+  color: var(--warning);
+}
+
+.usage-error {
+  color: var(--destructive);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty-state > svg {
+  color: var(--muted-foreground);
+}
+
+.empty-state p {
+  color: var(--muted-foreground);
+}

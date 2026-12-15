@@ -1,0 +1,13 @@
+{# OptionField for every option of a form. "More options" holds the advanced ones (details). #}
+{% for field in basic %}{% include "options_field.html" %}{% endfor %}
+{% if !advanced.is_empty() %}
+<details class="more-options">
+  <summary class="btn" data-variant="ghost">
+    <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    More options
+  </summary>
+  <div class="stack">
+    {% for field in advanced %}{% include "options_field.html" %}{% endfor %}
+  </div>
+</details>
+{% endif %}

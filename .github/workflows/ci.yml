@@ -1,8 +1,8 @@
-# Purpose: CI for Strata web UI: install, build and lint the rclone-web fork in web/.
+# Purpose: CI for Strata: format, clippy with warnings denied, tests, and a Docker build.
 # Caller: GitHub Actions on push and pull_request to master and develop.
-# Dependencies: Node 22, npm, Biome (web/biome.json).
-# Main functions: Install, build (tsc + vite), lint with Biome.
-# Side effects: None on the repository; uses the GitHub Actions npm cache.
+# Dependencies: Rust stable toolchain, Swatinem/rust-cache, Docker Buildx.
+# Main functions: Format, lint, test, build the image.
+# Side effects: None on the repository; uses the GitHub Actions cache.
 
 name: ci
 
@@ -15,23 +15,35 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
-  web:
-    name: Build and lint web
+  check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Install
-        run: npm ci
-      - name: Build
-        run: npm run build
-      - name: Lint
-        run: npx biome check src
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test
+        run: cargo test --locked
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: strata:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
