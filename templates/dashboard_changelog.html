@@ -1,0 +1,25 @@
+{# Changelog card: the release notes of the installed rclone version, from the upstream changelog. #}
+<section id="changelog" class="card changelog-card">
+  <header class="changelog-head">
+    <div>
+      <h2>Changelog</h2>
+      <p>Release notes for the installed rclone version.</p>
+    </div>
+    <a class="changelog-link" href="{{ view_full }}" target="_blank" rel="noreferrer">View full changelog</a>
+  </header>
+  <section>
+    {% if state == "ok" %}
+    <div class="changelog-body">{{ body|safe }}</div>
+    {% else %}
+    <div class="empty-state">
+      <p class="empty-title">No changelog found for this version</p>
+      <p class="quiet">
+        {% if state == "load_error" %}The upstream changelog could not be loaded right now.
+        {% else if state == "no_match" %}The upstream changelog could not be matched to {{ version }}.
+        {% else %}Version information is unavailable right now.{% endif %}
+      </p>
+      <p class="quiet">Are you working on a new version? 🧑‍💻</p>
+    </div>
+    {% endif %}
+  </section>
+</section>

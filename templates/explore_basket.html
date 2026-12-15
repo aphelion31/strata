@@ -1,0 +1,34 @@
+{% import "explore_icons.html" as icons %}
+{# Transfer card: the items waiting for a destination. Shown in the sidebar while the list has items. #}
+{% if count > 0 %}
+<div class="explorer-card explorer-basket" role="region" aria-label="Transfer">
+  <div class="explorer-usage-head">
+    <h3>Transfer <span class="muted">{{ count }}</span></h3>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-basket-cancel aria-label="Cancel transfer">{% call icons::icon("x", "") %}</button>
+  </div>
+  <div class="basket-groups">
+    {% for group in groups %}
+    <div class="basket-group">
+      <p class="muted">From {{ group.remote }}:{% if group.dir.is_empty() %}/{% else %}{{ group.dir }}{% endif %}</p>
+      <ul>
+        {% for item in group.items %}
+        <li>
+          {% if item.folder %}{% call icons::icon("folder", "c-indigo") %}{% else %}{% call icons::icon("file", "muted") %}{% endif %}
+          <span class="truncate">{{ item.name }}</span>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-basket-remove="{{ item.key }}" aria-label="Remove {{ item.name }} from list">{% call icons::icon("x", "") %}</button>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="muted">Navigate to the destination remote/folder and pick an action below.</p>
+  <form id="basket-form" class="basket-actions" hx-post="{{ base }}/explore/transfer" hx-swap="none">
+    <input type="hidden" name="fs" value="{{ fs }}">
+    <input type="hidden" name="path" value="{{ path }}">
+    <input type="hidden" name="items" value="{{ items_json }}">
+    <button type="submit" class="btn" data-variant="outline" data-size="sm" name="mode" value="move">Move here</button>
+    <button type="submit" class="btn" data-size="sm" name="mode" value="copy">Copy here</button>
+  </form>
+</div>
+{% endif %}

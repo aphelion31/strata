@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false}'>
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="{{ shell.base }}/static/theme.js?v={{ shell.assets }}"></script>
+  <title>{% block title %}Strata{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ shell.base }}/static/strata-mark.svg?v={{ shell.assets }}">
+  <link rel="stylesheet" href="{{ shell.base }}/static/basecoat.min.css?v={{ shell.assets }}">
+  <link rel="stylesheet" href="{{ shell.base }}/static/app.css?v={{ shell.assets }}">
+  {% if !shell.section.is_empty() %}
+  <link rel="stylesheet" href="{{ shell.base }}/static/page-{{ shell.section }}.css?v={{ shell.assets }}">
+  {% endif %}
+  <script defer src="{{ shell.base }}/static/htmx.min.js?v={{ shell.assets }}"></script>
+  <script defer src="{{ shell.base }}/static/basecoat.min.js?v={{ shell.assets }}"></script>
+  <script defer src="{{ shell.base }}/static/app.js?v={{ shell.assets }}"></script>
+  {% if !shell.section.is_empty() %}
+  <script defer src="{{ shell.base }}/static/page-{{ shell.section }}.js?v={{ shell.assets }}"></script>
+  {% endif %}
+  {% if shell.base.starts_with("/tools/") %}
+  {# Inside Orbit: the floating Orbit Hub button at the bottom right, as on the other tools. #}
+  <script defer src="/api/v1/orbit/session-bar.js"></script>
+  {% endif %}
+</head>
+<body>
+{# Same header as the original App.tsx: logo (opens the app settings dialog), then the nav. #}
+<header class="app-header">
+  <div class="app-header-inner">
+    <button type="button" class="logo-button" aria-label="App settings" title="App settings" hx-get="{{ shell.base }}/app-settings" hx-target="#dialog-root">
+      <img src="{{ shell.base }}/static/strata-mark.svg?v={{ shell.assets }}" alt="" width="24" height="24" draggable="false">
+    </button>
+    <nav class="app-nav" aria-label="Main">
+      <a href="{{ shell.base }}/" {% if shell.section == "dashboard" %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="{{ shell.base }}/local" {% if shell.section == "explore" %}aria-current="page"{% endif %}>Explorer</a>
+      <a href="{{ shell.base }}/remotes" {% if shell.section == "remotes" %}aria-current="page"{% endif %}>Remotes</a>
+      <a href="{{ shell.base }}/mounts" {% if shell.section == "mounts" %}aria-current="page"{% endif %}>Mounts</a>
+      <a href="{{ shell.base }}/serves" {% if shell.section == "serves" %}aria-current="page"{% endif %}>Serves</a>
+      <a href="{{ shell.base }}/transfers" {% if shell.section == "transfers" %}aria-current="page"{% endif %}>Transfers</a>
+      <a href="{{ shell.base }}/settings" {% if shell.section == "settings" %}aria-current="page"{% endif %}>Settings</a>
+    </nav>
+  </div>
+</header>
+<main class="app-main">
+  {% block content %}{% endblock %}
+</main>
+<div id="dialog-root"></div>
+<ol id="toasts" class="toaster" role="list" aria-label="Notifications"></ol>
+</body>
+</html>

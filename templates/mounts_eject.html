@@ -1,0 +1,15 @@
+{# Confirmation before ejecting a mount. The form posts to /mounts/unmount and swaps the cards. #}
+<dialog class="alert-dialog" data-autoshow aria-labelledby="eject-title">
+  <div>
+    <header>
+      <h2 id="eject-title">{{ confirm }}</h2>
+    </header>
+    <footer>
+      <button type="button" class="btn" data-variant="outline" data-close-dialog>Cancel</button>
+      <button type="submit" class="btn" data-variant="destructive" form="eject-form">Eject</button>
+    </footer>
+    <form id="eject-form" hx-post="{{ base }}/mounts/unmount" hx-target="#mounts-live" hx-swap="outerHTML" hidden>
+      <input type="hidden" name="mount_point" value="{{ mount_point }}">
+    </form>
+  </div>
+</dialog>

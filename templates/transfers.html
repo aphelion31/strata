@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Transfers | Strata{% endblock %}
+{% block content %}
+{# Transfers.tsx: PageWrapper, PageHeader with New Transfer and Refresh, PageContent with the job table. #}
+<div class="page">
+  <section class="page-header">
+    <div>
+      <h1>Transfers</h1>
+      <p>Manage active file transfers and view history.</p>
+    </div>
+    <div class="page-actions">
+      {% if !new_transfer.is_empty() %}
+      <a class="btn" data-size="lg" href="{{ new_transfer }}"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Transfer</a>
+      {% endif %}
+      <button type="button" class="btn" data-variant="outline" data-size="lg" hx-get="{{ shell.base }}/transfers/live" hx-target="#transfers-live" hx-swap="outerHTML" hx-disabled-elt="this">
+        <svg class="icon refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        Refresh
+      </button>
+    </div>
+  </section>
+  <div class="page-content">
+    {% include "transfers_live.html" %}
+  </div>
+</div>
+{% endblock %}

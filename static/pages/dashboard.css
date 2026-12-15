@@ -1,0 +1,371 @@
+/* dashboard page styles, a port of web/src/pages/Dashboard.tsx. Shared shell styles live in app.css. */
+
+.dashboard {
+  display: grid;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.dashboard-live {
+  display: grid;
+  gap: 24px;
+}
+
+.refresh-button.htmx-request .refresh-icon {
+  animation: dashboard-spin 1s linear infinite;
+}
+
+@keyframes dashboard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.refresh-icon,
+.metric-icon svg,
+.attention-trigger svg,
+.ok svg,
+.link-row svg {
+  flex-shrink: 0;
+}
+
+/* Metric cards: RefreshButton-sized grid, md:2 cols, xl:4 cols. */
+.metric-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.metric {
+  gap: 16px;
+  padding: 24px;
+}
+
+.metric-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.metric-title {
+  display: grid;
+  gap: 8px;
+}
+
+.metric-label {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-icon {
+  display: inline-flex;
+  padding: 8px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.metric-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.metric-body {
+  display: grid;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.metric-attention {
+  background: color-mix(in oklch, #f59e0b 5%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in oklch, #f59e0b 25%, transparent);
+}
+
+.attention-trigger {
+  width: fit-content;
+  background: color-mix(in oklch, #f59e0b 10%, transparent);
+  color: #b45309;
+}
+
+.attention-trigger:hover {
+  background: color-mix(in oklch, #f59e0b 20%, transparent);
+  color: #92400e;
+}
+
+.dark .attention-trigger {
+  color: #fcd34d;
+}
+
+.dark .attention-trigger:hover {
+  color: #fde68a;
+}
+
+.attention-list {
+  display: grid;
+  gap: 12px;
+  width: min(20rem, 90vw);
+  padding: 12px;
+  font-size: 0.875rem;
+}
+
+.attention-heading {
+  font-weight: 600;
+}
+
+.attention-item {
+  display: grid;
+  gap: 2px;
+}
+
+.attention-title {
+  font-weight: 500;
+}
+
+.ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.ok svg {
+  color: var(--success);
+}
+
+.quiet {
+  color: var(--muted-foreground);
+}
+
+.small {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* Stats and About: xl:2fr / 1fr. */
+.stats-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+
+.stats-card,
+.about-card {
+  height: 100%;
+}
+
+/* Basecoat styles card titles only as direct children of the header; the changelog header wraps its title. */
+.changelog-card h2,
+.stats-card h2,
+.about-card h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.stat-tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.stat-tile {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.stat-tile dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stat-tile dd {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.about-row,
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.link-row {
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+.link-row:hover {
+  background: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Changelog card. */
+.changelog-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.changelog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.changelog-link:hover {
+  opacity: 0.8;
+}
+
+.changelog-body {
+  display: grid;
+  gap: 16px;
+  max-height: 40rem;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cl-head {
+  display: grid;
+  gap: 4px;
+}
+
+.cl-head h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.cl-head p,
+.cl-text {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.cl-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.cl-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.cl-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--foreground) 70%, transparent);
+}
+
+.cl-list li > span:last-of-type,
+.cl-list li > ul {
+  grid-column: 2;
+}
+
+.cl-list .cl-list {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.cl-code {
+  padding: 2px 4px;
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.cl-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 14rem;
+  padding: 32px 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.empty-title {
+  font-weight: 500;
+}
+
+.loading {
+  padding: 48px 0;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .changelog-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .metric-grid,
+  .stat-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stats-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refresh-button.htmx-request .refresh-icon {
+    animation: none;
+  }
+}

@@ -1,0 +1,243 @@
+/* Transfers page: the job table, status badges, progress meters, middle-truncated paths and the
+   empty state. Colours from the shared tokens in app.css, except the three status hues that the
+   original takes from Tailwind (emerald, sky) and the destructive token. */
+
+.page-actions svg.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.htmx-request > .refresh-icon {
+  animation: spin 1s linear infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--border);
+  text-align: center;
+}
+
+.empty-state h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.empty-icon {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.transfers-frame {
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.transfers-table {
+  width: 100%;
+  min-width: 1156px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.transfers-table th {
+  height: 36px;
+  padding: 0 8px;
+  background: color-mix(in oklch, var(--muted) 40%, transparent);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  text-align: left;
+}
+
+.transfers-table td {
+  padding: 6px 8px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.transfers-table tbody tr:hover {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.col-group { width: 64px; }
+.col-status { width: 112px; }
+.col-path { width: 240px; }
+.col-progress { width: 220px; }
+.col-speed { width: 100px; }
+.col-eta { width: 100px; }
+.col-actions { width: 80px; }
+
+.group-id {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet {
+  color: var(--muted-foreground);
+}
+
+.status-cell {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  position: relative;
+}
+
+.status-badge.running {
+  background: oklch(0.696 0.17 162.48 / 15%);
+  color: oklch(0.696 0.17 162.48);
+}
+
+.status-badge.completed {
+  background: oklch(0.685 0.169 237.323 / 15%);
+  color: oklch(0.685 0.169 237.323);
+}
+
+.status-badge.failed {
+  background: color-mix(in oklch, var(--destructive) 15%, transparent);
+  color: var(--destructive);
+}
+
+/* Failure reason on hover or focus, as the original tooltip. */
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: 24rem;
+  padding: 12px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.location {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1rem;
+}
+
+.transfer-progress {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 204px;
+}
+
+.transfer-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-progress-head .pct {
+  font-weight: 500;
+}
+
+.transfer-meter {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+
+.transfer-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 150ms;
+}
+
+.transfer-meter-fill.running {
+  background: oklch(0.696 0.17 162.48);
+}
+
+.transfer-meter-fill.completed {
+  background: oklch(0.685 0.169 237.323);
+}
+
+.transfer-meter-fill.failed {
+  background: var(--destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htmx-request > .refresh-icon,
+  .spin {
+    animation: none;
+  }
+
+  .transfer-meter-fill {
+    transition: none;
+  }
+}

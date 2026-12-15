@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "explore_icons.html" as icons %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{# The Explorer of the original RemotesDetails page: a sidebar with disks and remotes, and the folder on the right. #}
+<section class="explorer" id="explorer" data-base="{{ shell.base }}" data-fs="{{ fs }}" data-path="{{ path }}">
+  <aside class="explorer-side" id="explorer-side">
+    <div class="explorer-search">
+      {% call icons::icon("search", "dim") %}
+      <input id="side-search" type="search" placeholder="Search..." aria-label="Search remotes and disks" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="explorer-nav" aria-label="Disks and remotes">
+      {% if !disks.is_empty() %}
+      <div class="explorer-group" data-group>
+        <h2>Local</h2>
+        {% for disk in disks %}
+        <a class="explorer-link{% if disk.active %} is-active{% endif %}" href="{{ disk.href }}" title="{{ disk.path }}" data-filter="{{ disk.label }} {{ disk.path }}"{% if disk.active %} aria-current="page"{% endif %}>
+          {% call icons::icon(disk.icon, disk.color) %}
+          <span class="truncate">{{ disk.label }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="explorer-group" data-group>
+        <h2>Remotes</h2>
+        {% if !remotes_error.is_empty() %}
+        <p class="explorer-note error">Failed to load remotes</p>
+        {% else if remotes.is_empty() %}
+        <p class="explorer-note">No remotes configured</p>
+        {% else %}
+        {% for remote in remotes %}
+        <a class="explorer-link{% if remote.active %} is-active{% endif %}" href="{{ remote.href }}" data-filter="{{ remote.name }}"{% if remote.active %} aria-current="page"{% endif %}>
+          {% call icons::icon("cloud", "") %}
+          <span class="truncate">{{ remote.name }}</span>
+        </a>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </nav>
+    <div class="explorer-foot">
+      <div id="explore-basket"></div>
+      {% if browse %}
+      <div id="explore-usage" class="explorer-card" hx-get="{{ usage_url }}" hx-trigger="load" hx-swap="outerHTML">
+        <div class="explorer-loading" role="status" aria-label="Loading"><span class="spinner"></span></div>
+      </div>
+      {% else %}
+      <div class="explorer-card"><p class="muted">Select a remote to view storage.</p></div>
+      {% endif %}
+    </div>
+    <button type="button" class="explorer-resize" aria-label="Toggle sidebar width" data-sidebar-toggle></button>
+  </aside>
+
+  <div class="explorer-main">
+    {% if missing %}
+    <div class="explorer-body">
+      <div class="empty explorer-empty">
+        <header>
+          <figure>{% call icons::icon("hard-drive", "big") %}</figure>
+          <h2>Remote not found</h2>
+          <p>The remote "{{ remote }}" does not exist.</p>
+        </header>
+        <div class="explorer-empty-actions"><a class="btn" data-variant="outline" href="{{ shell.base }}/remotes">Go to remotes</a></div>
+      </div>
+    </div>
+    {% else if browse %}
+    <div class="explorer-head">
+      <nav aria-label="breadcrumb" class="breadcrumb">
+        <ol>
+          <li><a href="{{ home }}" aria-label="Home">{% call icons::icon("house", "") %}</a></li>
+          {% for crumb in crumbs %}
+          <li aria-hidden="true">{% call icons::icon("chevron-right", "") %}</li>
+          <li>{% if crumb.last %}<span aria-current="page">{{ crumb.label }}</span>{% else %}<a href="{{ crumb.href }}">{{ crumb.label }}</a>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </nav>
+      <form id="explore-tools" hidden>
+        <input type="hidden" name="fs" value="{{ fs }}">
+        <input type="hidden" name="path" value="{{ path }}">
+        <input type="hidden" name="sort" value="{{ sort_key }}">
+        <input type="hidden" name="order" value="{{ order }}">
+      </form>
+      <div class="explorer-tools">
+        <div class="explorer-q">
+          {% call icons::icon("search", "dim") %}
+          <input id="explore-q" type="search" name="q" value="{{ q }}" placeholder="Search in current folder..." aria-label="Search files and folders" autocomplete="off" spellcheck="false"
+            hx-get="{{ shell.base }}/explore/list" hx-trigger="input changed delay:200ms, search" hx-include="#explore-tools" hx-target="#explore-list" hx-swap="outerHTML">
+        </div>
+        <div class="explorer-actions">
+          <button type="button" class="btn" data-action="{{ shell.base }}/explore/mkdir" data-prompt="Enter folder name:" data-field="new_name">
+            {% call icons::icon("folder-plus", "") %}New Folder
+          </button>
+          <button type="button" class="btn" data-variant="outline" data-upload>
+            {% call icons::icon("upload", "") %}<span data-label>Upload</span>
+          </button>
+          <input id="upload-input" type="file" multiple hidden>
+          <button type="button" class="btn" data-variant="outline" data-size="lg" hx-get="{{ shell.base }}/explore/list" hx-include="#explore-tools, #explore-q" hx-target="#explore-list" hx-swap="outerHTML" hx-disabled-elt="this">
+            {% call icons::icon("refresh-cw", "") %}Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="explorer-body">
+      {{ listing|safe }}
+    </div>
+    {% else %}
+    <div class="explorer-body">
+      <div class="empty explorer-empty">
+        <header>
+          <figure>{% call icons::icon("folder", "big") %}</figure>
+          <h2>Choose a disk or remote</h2>
+          <p>Pick one from the list to start browsing.</p>
+        </header>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

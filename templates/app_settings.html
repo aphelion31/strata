@@ -1,0 +1,36 @@
+{# App settings dialog, opened by the header logo (App.tsx). Language is not listed: only English ships. #}
+<dialog id="app-settings" class="dialog" data-autoshow aria-labelledby="app-settings-title">
+  <div>
+    <header>
+      <h2 id="app-settings-title">Settings</h2>
+    </header>
+    <section class="app-settings">
+      <h3 class="app-settings-section">Theme</h3>
+      <label class="app-settings-row">
+        <span class="app-settings-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          Dark Mode
+        </span>
+        {# theme.js flips the `dark` class and keeps this switch's checked state in step. #}
+        <input type="checkbox" role="switch" class="input" name="dark" data-theme-toggle aria-label="Dark Mode">
+      </label>
+
+      <hr class="app-settings-divider">
+
+      <h3 class="app-settings-section">Remotes</h3>
+      <form hx-post="{{ base }}/app-settings/usage" hx-trigger="change" hx-swap="none">
+        <label class="app-settings-row">
+          <span class="app-settings-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            <span class="app-settings-text">
+              <span>Check usage automatically</span>
+              <span class="quiet small">Connects to every remote to show its usage on the dashboard and remotes page</span>
+            </span>
+          </span>
+          <input type="checkbox" role="switch" class="input" name="enabled" value="1"{% if usage %} checked{% endif %} aria-label="Check usage automatically">
+        </label>
+      </form>
+    </section>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close" data-close-dialog><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+</dialog>

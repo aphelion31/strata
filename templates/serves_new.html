@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}New Serve | Strata{% endblock %}
+{% block content %}
+{# ServesNew.tsx: PageHeader with Reset, then the form. A protocol change redraws the form. #}
+<div class="page">
+  <section class="page-header">
+    <div>
+      <h1>New Serve</h1>
+      <p>Start a new serve endpoint from one of your configured remotes.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn" data-variant="outline" data-size="lg" href="{{ shell.base }}/serves/new">Reset</a>
+    </div>
+  </section>
+  <div class="page-content">
+    {% include "serves_new_form.html" %}
+  </div>
+</div>
+{% endblock %}

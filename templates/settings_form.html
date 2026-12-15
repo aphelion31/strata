@@ -1,0 +1,101 @@
+{# The settings form. Saving swaps the whole form, so it shows what rclone now holds. #}
+<form id="settings-form" class="card settings-card" hx-post="{{ base }}/settings" hx-target="#settings-form" hx-swap="outerHTML" hx-disabled-elt="find button[type=submit]">
+  <section class="settings-section">
+    <div class="section-title">
+      <span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+      <h2>Performance</h2>
+    </div>
+    {% match options %}
+    {% when Some with (o) %}
+    <div class="field-grid">
+      <div class="setting">
+        <label for="transfers" class="setting-title">Max Parallel Transfers</label>
+        <p class="quiet">Number of files to transfer in parallel.</p>
+        <input type="number" class="input" id="transfers" name="transfers" value="{{ o.transfers }}" min="1" autocomplete="off">
+      </div>
+      <div class="setting">
+        <label for="checkers" class="setting-title">Checkers</label>
+        <p class="quiet">Number of checkers to run in parallel.</p>
+        <input type="number" class="input" id="checkers" name="checkers" value="{{ o.checkers }}" min="1" autocomplete="off">
+      </div>
+      <div class="setting">
+        <label for="bw_limit" class="setting-title">Bandwidth Limit</label>
+        <p class="quiet">Global limit for transfer rate (e.g. 10M, 1G). Empty means unlimited.</p>
+        <input type="text" class="input" id="bw_limit" name="bw_limit" value="{{ o.bw_limit }}" placeholder="Unlimited" autocomplete="off">
+      </div>
+      <div class="setting">
+        <label for="tps_limit" class="setting-title">TPS Limit</label>
+        <p class="quiet">Limit transactions per second (0 for none).</p>
+        <input type="number" class="input" id="tps_limit" name="tps_limit" value="{{ o.tps_limit }}" min="0" step="any" autocomplete="off">
+      </div>
+    </div>
+    {% when None %}
+    <p class="alert-text">Could not load options: {{ options_error }}</p>
+    {% endmatch %}
+  </section>
+
+  {% if options.is_some() %}
+  <hr class="settings-divider">
+  <section class="settings-section">
+    <div class="section-title">
+      <span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span>
+      <h2>Logging</h2>
+    </div>
+    {% match options %}
+    {% when Some with (o) %}
+    <div class="field-grid">
+      <div class="setting">
+        <label for="log_level" class="setting-title">Default Log Level</label>
+        <p class="quiet">Standard verbosity level for system logs.</p>
+        <select class="select" id="log_level" name="log_level">
+          {% for level in log_levels %}
+          <option value="{{ level }}"{% if *level == o.log_level %} selected{% endif %}>{{ level }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="setting">
+        <label for="log_file" class="setting-title">Log File Path</label>
+        <p class="quiet">Path to save application logs locally. Leave empty to disable file logging.</p>
+        <input type="text" class="input mono" id="log_file" name="log_file" value="{{ o.log_file }}" placeholder="No log file" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    {% when None %}
+    {% endmatch %}
+  </section>
+  {% endif %}
+
+  <hr class="settings-divider">
+  <section class="settings-section">
+    <div class="section-title">
+      <span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+      <h2>Config File</h2>
+    </div>
+    <div class="setting">
+      <label for="config_path" class="setting-title">Path</label>
+      <p class="quiet">Path to the active configuration file.</p>
+      {% if !config_path_error.is_empty() %}<p class="alert-text">Could not load config path: {{ config_path_error }}</p>{% endif %}
+      <input type="text" class="input mono" id="config_path" name="config_path" value="{{ config_path }}" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="setting">
+      <label for="config_contents" class="setting-title">Contents</label>
+      <p class="quiet">Full .conf file contents.</p>
+      {% if !config_contents_error.is_empty() %}<p class="alert-text">Could not load config contents: {{ config_contents_error }}</p>{% endif %}
+      <div class="config-box">
+        <textarea class="textarea mono" id="config_contents" name="config_contents" spellcheck="false">
+{{ config_contents }}</textarea>
+        <div class="config-reveal" data-config-reveal>
+          <button type="button" class="btn" data-reveal-config>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            Show config
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="settings-divider">
+  <div class="settings-actions">
+    <button type="reset" class="btn" data-variant="ghost" data-settings-reset disabled>Reset</button>
+    <button type="submit" class="btn" data-settings-save disabled>Save Changes</button>
+  </div>
+</form>

@@ -1,0 +1,127 @@
+/* Serves page: the serves table and the empty state. Colours come from app.css tokens. */
+
+.page-actions svg.icon,
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.htmx-request > .refresh-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--border);
+  text-align: center;
+}
+
+.empty-state h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.empty-icon {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.serves-frame {
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.serves-frame table {
+  width: 100%;
+}
+
+.serves-frame th {
+  height: 56px;
+  padding: 0 16px;
+  background: color-mix(in oklch, var(--muted) 40%, transparent);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.serves-frame th:first-child {
+  padding-left: 16px;
+}
+
+.serves-frame td {
+  padding: 16px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.serves-frame tbody tr:hover {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.serves-frame .text-right {
+  text-align: right;
+}
+
+.serves-frame .serve-remote {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.serves-frame .mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.serves-frame .upper {
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htmx-request > .refresh-icon {
+    animation: none;
+  }
+}
+
+.hint-destructive {
+  color: var(--destructive);
+}
+
+/* The New Serve form: fields spaced as the original, full-width selects, footer on the right.
+   The option groups are <details>: keep them as blocks so a closed group hides its fields. */
+.field + .field {
+  margin-top: 16px;
+}
+
+.field .select,
+.field .input {
+  width: 100%;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

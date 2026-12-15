@@ -1,0 +1,16 @@
+{# Confirm before config/delete; the original asks with window.confirm. #}
+<dialog id="remote-delete-dialog" class="alert-dialog" data-autoshow aria-labelledby="remote-delete-title" aria-describedby="remote-delete-description">
+  <div>
+    <header>
+      <h2 id="remote-delete-title">Delete remote?</h2>
+      <p id="remote-delete-description">Are you sure you want to delete the remote "{{ name }}"?</p>
+    </header>
+    <footer>
+      <button type="button" class="btn" data-variant="outline" data-close-dialog>Cancel</button>
+      <form method="post" action="{{ action }}" hx-post="{{ action }}" hx-target="#remotes-table" hx-swap="outerHTML">
+        <input type="hidden" name="q" value="{{ query }}">
+        <button type="submit" class="btn" data-variant="destructive">Delete</button>
+      </form>
+    </footer>
+  </div>
+</dialog>

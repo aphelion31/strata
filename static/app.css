@@ -1,0 +1,375 @@
+/* Strata shell: tokens, header, page header and content, toasts. A port of the original React UI
+   (web/src/index.css, App.tsx, components/Page*.tsx): neutral surfaces and square corners as there,
+   with the accent taken from the Strata mark (umber #5B4636, sand #C29A78 in dark mode).
+   Page styles live in static/pages/<page>.css. Every colour goes through the tokens below. */
+
+:root {
+  color-scheme: light dark;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #5b4636;
+  --primary-foreground: #fbf8f2;
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: #d9c3ae;
+  --chart-2: #c29a78;
+  --chart-3: #8a6b52;
+  --chart-4: #5b4636;
+  --chart-5: #3d2f24;
+  --success: oklch(0.6 0.15 150);
+  --warning: oklch(0.75 0.15 75);
+  --radius: 0;
+  /* Tailwind's default stacks, as the original UI used. */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #c29a78;
+  --primary-foreground: #1a130d;
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Header: App.tsx `sticky top-0 border-b bg-background/95`, `px-4 py-4 sm:px-6 gap-4`. */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--background) 95%, transparent);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.logo-button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.logo-button img {
+  width: 24px;
+  height: 24px;
+  user-select: none;
+}
+
+.logo-button:focus-visible,
+.app-nav a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.app-nav a {
+  padding: 6px 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+}
+
+.app-nav a:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.app-nav a[aria-current] {
+  color: var(--foreground);
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+/* PageWrapper (`space-y-6`), PageHeader (`border-b px-6 py-4`), PageContent (`px-6 pb-6`). */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header > div:first-child {
+  min-width: 0;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+.page-header p {
+  color: var(--muted-foreground);
+}
+
+.page-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-content {
+  padding: 0 24px 24px;
+}
+
+/* A table card is flush with its border, like the original's bordered tables. */
+.card:has(> .table-container) {
+  gap: 0;
+  padding: 0;
+}
+
+.empty {
+  padding: 32px 16px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .app-header-inner {
+    padding-inline: 24px;
+  }
+
+  .page-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-nav a {
+    transition: none;
+  }
+}
+
+/* App settings dialog (templates/app_settings.html), opened from the header logo on every page. */
+#app-settings .app-settings {
+  display: grid;
+  gap: 4px;
+  margin: 0 -8px;
+}
+
+#app-settings .app-settings-section {
+  padding: 0 8px 4px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#app-settings .app-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+#app-settings .app-settings-row:hover {
+  background: var(--muted);
+}
+
+#app-settings .app-settings-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+#app-settings .app-settings-label svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+#app-settings .app-settings-text {
+  display: grid;
+  gap: 2px;
+}
+
+#app-settings .app-settings-divider {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-settings .app-settings-row {
+    transition: none;
+  }
+}
+
+/* Options forms (src/options.rs, templates/options_*.html): remotes, mounts and serves. */
+.form-card {
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.form-card .field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-card .input,
+.form-card .select {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Option fields (options_field.html): one column, hints under the input. */
+.field .hint {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.field .label .hint {
+  display: block;
+}
+
+/* "More options": the summary looks like a ghost button, the chevron turns when open. */
+.more-options > summary {
+  display: inline-flex;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more-options > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-options > summary .chevron {
+  transition: transform 150ms;
+}
+
+.more-options[open] > summary .chevron {
+  transform: rotate(180deg);
+}
+
+.more-options > .stack {
+  margin-top: 16px;
+}
+
+/* OptionGroupCard (options_group.html): header toggles the body. A <details> card, so it must
+   not take Basecoat's flex card layout, which breaks the closed state. */
+.option-group {
+  overflow: hidden;
+}
+
+details.option-group {
+  display: block;
+  padding: 0;
+}
+
+.option-group > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 24px;
+  list-style: none;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.option-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.option-group > summary:hover {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.option-group > summary h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.option-group[open] > .stack {
+  padding: 16px 24px 24px;
+}
+
+.option-group > .stack {
+  display: grid;
+  gap: 16px;
+}

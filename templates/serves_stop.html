@@ -1,0 +1,15 @@
+{# Confirmation before stopping a serve. The form posts to /serves/stop and swaps the table. #}
+<dialog class="alert-dialog" data-autoshow aria-labelledby="stop-serve-title">
+  <div>
+    <header>
+      <h2 id="stop-serve-title">{{ confirm }}</h2>
+    </header>
+    <footer>
+      <button type="button" class="btn" data-variant="outline" data-close-dialog>Cancel</button>
+      <button type="submit" class="btn" data-variant="destructive" form="stop-serve-form">Stop</button>
+    </footer>
+    <form id="stop-serve-form" hx-post="{{ base }}/serves/stop" hx-target="#serves-live" hx-swap="outerHTML" hidden>
+      <input type="hidden" name="id" value="{{ id }}">
+    </form>
+  </div>
+</dialog>

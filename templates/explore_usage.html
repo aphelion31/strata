@@ -1,0 +1,13 @@
+{# Storage card of the sidebar (the Storage card of the original). #}
+<div id="explore-usage" class="explorer-card">
+  {% if show %}
+  <div class="explorer-usage-head">
+    <h3>Storage</h3>
+    {% if has_total %}<span class="muted">{{ percent }}%</span>{% endif %}
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ bar }}"><span style="width: {{ bar }}%"></span></div>
+  <p class="muted">{% if has_total %}{{ used }} of {{ total }} used{% else %}{{ used }} used{% endif %}</p>
+  {% else %}
+  <p class="muted">Usage info not available for this remote.</p>
+  {% endif %}
+</div>
