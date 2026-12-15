@@ -44,7 +44,12 @@ function redirectToLogin() {
     // Behind Orbit a 401 means the Orbit session or its rclone credentials changed: reload so
     // Orbit can send the browser through its own sign-in.
     if (orbitRcUrl()) {
-        window.location.reload()
+        // At most once a minute, so wrong credentials on the Orbit side cannot loop the page.
+        const last = Number(sessionStorage.getItem('strata-auth-reload') ?? 0)
+        if (Date.now() - last > 60_000) {
+            sessionStorage.setItem('strata-auth-reload', String(Date.now()))
+            window.location.reload()
+        }
         return
     }
 
