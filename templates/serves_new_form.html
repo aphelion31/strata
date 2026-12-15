@@ -1,0 +1,63 @@
+{# The serve form. Changing the protocol swaps this whole block (reset=serve), as the original clears the typed options. #}
+<div id="serve-form">
+  {% if !form.failed.is_empty() %}
+  <div class="alert" data-variant="destructive" role="alert">
+    <h2>Unable to load serve dependencies</h2>
+    <section>
+      <ul>
+        {% for entry in form.failed %}
+        <li>{{ entry }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <a class="btn" data-variant="outline" data-size="xs" href="{{ form.base }}/serves/new">Retry</a>
+  </div>
+  {% else %}
+  <form id="serve-new-form" class="stack" hx-post="{{ form.base }}/serves/new" hx-disabled-elt="find button[type=submit]">
+    <div class="card">
+      <header>
+        <h2 class="card-title">Source and Protocol</h2>
+        <p class="card-description">Choose which remote path to serve and which protocol to expose.</p>
+      </header>
+      <section class="stack">
+        <div role="group" class="field">
+          <label for="remote">remote</label>
+          <select class="select" id="remote" name="remote" required>
+            <option value="">Select remote</option>
+            {% for remote in form.remotes %}
+            <option value="{{ remote.name }}"{% if remote.selected %} selected{% endif %}>{{ remote.name }}</option>
+            {% endfor %}
+          </select>
+          {% if form.remotes.is_empty() %}<p class="hint">No remotes found.</p>{% else %}<p class="hint hint-destructive">Remote is required.</p>{% endif %}
+        </div>
+        <div role="group" class="field">
+          <label for="subpath">source subpath</label>
+          <input class="input mono" id="subpath" name="subpath" value="{{ form.subpath }}" placeholder="Optional path inside the remote" autocomplete="off" spellcheck="false">
+          <p class="hint">Leave empty to serve the remote root.</p>
+        </div>
+        <div role="group" class="field">
+          <label for="serve-type">serve type</label>
+          <select class="select" id="serve-type" name="type" required hx-get="{{ form.base }}/serves/new/form" hx-include="closest form" hx-vals='{"reset": "serve"}' hx-target="#serve-form" hx-swap="outerHTML">
+            {% for kind in form.types %}
+            <option value="{{ kind.name }}"{% if kind.selected %} selected{% endif %}>{{ kind.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </section>
+    </div>
+
+    {% if form.types.is_empty() %}
+    <div class="alert">
+      <h2>No serve types available</h2>
+      <section>The daemon did not expose any serve protocols for this environment.</section>
+    </div>
+    {% endif %}
+    {% for group in form.groups %}{{ group|safe }}{% endfor %}
+
+    <div class="form-footer">
+      <a class="btn" data-variant="ghost" href="{{ form.base }}/serves">Cancel</a>
+      <button type="submit" class="btn"{% if form.remotes.is_empty() || form.types.is_empty() %} disabled{% endif %}>Start Serve</button>
+    </div>
+  </form>
+  {% endif %}
+</div>

@@ -1,0 +1,48 @@
+{# The serves table. Refresh and stop swap this block; there is no polling, as in the original. #}
+<div id="serves-live">
+  {% if !live.error.is_empty() %}
+  <div class="alert" data-variant="destructive" role="alert">
+    <h2>Unable to load serves</h2>
+    <section>{{ live.error }}</section>
+    <button type="button" class="btn" data-variant="outline" data-size="xs" hx-get="{{ live.base }}/serves/list" hx-target="#serves-live" hx-swap="outerHTML">Retry</button>
+  </div>
+  {% else if live.serves.is_empty() %}
+  <div class="empty-state">
+    <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+    <h2>No active serves</h2>
+    <p>Start a new serve to expose a remote over HTTP, WebDAV, SFTP, or other protocols.</p>
+    <a class="btn" data-variant="outline" href="{{ live.base }}/serves/new">New Serve</a>
+  </div>
+  {% else %}
+  <div class="table-container serves-frame">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Remote</th>
+          <th>Source</th>
+          <th>Protocol</th>
+          <th>Address</th>
+          <th>Auth</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for serve in live.serves %}
+        <tr>
+          <td class="mono">{{ serve.id }}</td>
+          <td class="serve-remote">{{ serve.remote }}</td>
+          <td class="mono">{{ serve.source }}</td>
+          <td class="upper">{{ serve.protocol }}</td>
+          <td class="mono">{{ serve.address }}</td>
+          <td class="upper">{{ serve.auth }}</td>
+          <td class="text-right">
+            <button type="button" class="btn" data-variant="destructive" data-size="sm" hx-get="{{ serve.stop_url }}" hx-target="#dialog-root" hx-swap="innerHTML">Stop</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>

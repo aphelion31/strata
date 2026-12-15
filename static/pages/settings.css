@@ -1,0 +1,223 @@
+/* settings page styles, a port of web/src/pages/Settings.tsx. Shared shell styles live in app.css. */
+
+.settings-layout {
+  display: grid;
+  min-height: 0;
+}
+
+.settings-main {
+  padding: 0 24px 24px;
+}
+
+.settings-main > form {
+  margin-top: 24px;
+}
+
+.settings-card {
+  display: grid;
+  gap: 32px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+@media (min-width: 1024px) {
+  .settings-card {
+    padding: 32px;
+  }
+}
+
+.settings-section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.field-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.setting {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.setting-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.setting .quiet {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.setting .input,
+.setting .select {
+  height: 48px;
+}
+
+.setting .select {
+  width: 100%;
+}
+
+.setting .mono,
+.config-box .mono {
+  font-family: var(--font-mono);
+}
+
+.settings-divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.alert-text {
+  color: var(--destructive);
+  font-size: 0.875rem;
+}
+
+.config-box {
+  position: relative;
+}
+
+.config-box textarea {
+  min-height: 24rem;
+  max-height: 60vh;
+  font-size: 0.875rem;
+}
+
+.config-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--background) 40%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.config-reveal.is-revealed {
+  display: none;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Aside: 415px beside the form on xl, stacked below it on smaller screens. */
+.settings-aside {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.aside-block {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--primary) 5%, transparent);
+}
+
+.aside-block p {
+  color: var(--muted-foreground);
+  line-height: 2rem;
+}
+
+.aside-heading {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tip-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.resource-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  font-size: 1.125rem;
+}
+
+.resource-list a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.resource-list a:hover {
+  color: var(--foreground);
+}
+
+.version-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.version-output {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.dark .version-output {
+  color: #bfdbfe;
+}
+
+@media (min-width: 1280px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr) 415px;
+  }
+
+  .settings-aside {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}

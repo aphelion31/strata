@@ -1,5 +1,9 @@
-**/node_modules
-**/dist
+target
+web
 .git
 .github
+.githooks
 docs
+docker
+scripts
+*.md

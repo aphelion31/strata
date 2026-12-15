@@ -1,0 +1,73 @@
+{% import "explore_icons.html" as icons %}
+{# The folder table. Also the answer to sort, search, refresh and every change in the folder. #}
+<div id="explore-list" class="explorer-list">
+  {% if !error.is_empty() %}
+  <div class="alert" data-variant="destructive" role="alert">
+    <h2>Unable to list files</h2>
+    <section>
+      <p>{{ error }}</p>
+      <button type="button" class="btn" data-variant="outline" data-size="sm" hx-get="{{ base }}/explore/list" hx-include="#explore-tools, #explore-q" hx-target="#explore-list" hx-swap="outerHTML">Retry</button>
+    </section>
+  </div>
+  {% else %}
+  <div class="table-container explorer-table">
+    <table class="table">
+      <thead>
+        <tr>
+          {% for head in heads %}
+          <th class="{{ head.class }}" aria-sort="{{ head.aria }}">
+            <button type="button" class="sort-btn" hx-get="{{ head.href }}" hx-include="#explore-tools, #explore-q" hx-target="#explore-list" hx-swap="outerHTML">
+              {{ head.label }}{% call icons::icon(head.icon, head.icon_class) %}
+            </button>
+          </th>
+          {% endfor %}
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if rows.is_empty() %}
+        <tr>
+          <td colspan="4" class="explorer-none">
+            {% if q.is_empty() %}
+            <p>This folder is empty.</p>
+            <p class="muted">Upload files or create a new folder to get started.</p>
+            {% else %}
+            <p>No items match your search.</p>
+            <p class="muted">Try a different file or folder name.</p>
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+        {% for row in rows %}
+        <tr data-name="{{ row.name }}" data-folder="{{ row.folder }}" data-path="{{ row.path }}">
+          <td class="col-name">
+            {% if row.folder %}
+            <a class="file-link" href="{{ row.href }}"><span class="file-ico {{ row.icon_class }}">{% call icons::icon(row.icon, "") %}</span><span class="truncate">{{ row.name }}</span></a>
+            {% else %}
+            <span class="file-link"><span class="file-ico {{ row.icon_class }}">{% call icons::icon(row.icon, "") %}</span><span class="truncate">{{ row.name }}</span></span>
+            {% endif %}
+          </td>
+          <td class="col-size muted">{{ row.size }}</td>
+          <td class="col-date muted">{{ row.modified }}</td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <div class="row-normal">
+                <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-basket-add aria-label="Transfer {{ row.name }}" data-tooltip="Transfer">{% call icons::icon("send", "") %}</button>
+                <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-download aria-label="Download {{ row.name }}" data-tooltip="{{ row.download_title }}">{% call icons::icon("download", "") %}</button>
+                <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-action="{{ base }}/explore/rename" data-prompt="Enter new name:" data-field="new_name" data-default="{{ row.name }}" aria-label="Rename {{ row.name }}" data-tooltip="Rename">{% call icons::icon("pencil", "") %}</button>
+                <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-action="{{ base }}/explore/delete" data-confirm="{{ row.confirm }}" aria-label="Delete {{ row.name }}" data-tooltip="Delete">{% call icons::icon("trash", "") %}</button>
+              </div>
+              <div class="row-basket">
+                <button type="button" class="btn" data-variant="outline" data-size="sm" data-basket-toggle>
+                  <span class="when-add">Add to list</span><span class="when-remove">Remove from list</span>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>

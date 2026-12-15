@@ -1,0 +1,707 @@
+/* explore page styles (Explorer, the original RemotesDetails page). Shared shell styles live in app.css. */
+
+/* Full height under the header (57px incl. border), like the original's h-full split. */
+.explorer {
+  display: flex;
+  height: calc(100dvh - 65px);
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.dim {
+  opacity: 0.4;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.explorer .i {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.explorer .i.big {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- sidebar ---------- */
+
+.explorer-side {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  flex-direction: column;
+  width: 18rem;
+  border-right: 1px solid var(--border);
+  background: var(--background);
+}
+
+.explorer-side.is-compact {
+  width: 12rem;
+}
+
+@media (min-width: 640px) {
+  .explorer-side {
+    display: flex;
+  }
+}
+
+.explorer-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.explorer-search input,
+.explorer-q input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.explorer-search input::placeholder,
+.explorer-q input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.explorer-nav {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.explorer-group h2 {
+  padding: 0 4px 8px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.explorer-group > .explorer-link + .explorer-link,
+.explorer-group > .explorer-link + .explorer-note {
+  margin-top: 4px;
+}
+
+.explorer-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  line-height: 20px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+}
+
+.explorer-link:hover {
+  background: color-mix(in oklch, var(--muted) 70%, transparent);
+  color: var(--foreground);
+}
+
+.explorer-link.is-active {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.explorer-link .truncate {
+  min-width: 0;
+}
+
+.explorer-note {
+  padding: 8px 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.explorer-note.error {
+  color: var(--destructive);
+}
+
+.explorer-foot {
+  flex-shrink: 0;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.explorer-foot:empty {
+  display: none;
+}
+
+.explorer-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+}
+
+.explorer-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.explorer-card + .explorer-card,
+#explore-basket:not(:empty) + #explore-usage {
+  margin-top: 12px;
+}
+
+#explorer[data-transferring='true'] #explore-usage {
+  display: none;
+}
+
+#explore-basket:empty {
+  display: none;
+}
+
+.explorer-usage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explorer-usage-head h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.explorer-usage-head .muted {
+  font-size: 0.75rem;
+}
+
+.progress {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 300ms;
+}
+
+.explorer-loading {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--foreground);
+  border-radius: 50%;
+  animation: explore-spin 800ms linear infinite;
+}
+
+@keyframes explore-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.explorer-resize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  transition: background-color 150ms;
+}
+
+.explorer-resize:hover {
+  background: color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+/* transfer card */
+
+.basket-groups {
+  display: grid;
+  gap: 8px;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.basket-group p {
+  margin-bottom: 4px;
+}
+
+.basket-group ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.basket-group li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.basket-group li .truncate {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.basket-group li .btn {
+  margin-left: auto;
+}
+
+.basket-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.basket-actions .btn {
+  flex: 1;
+}
+
+.c-indigo {
+  color: #818cf8;
+}
+
+/* sidebar colours of the disks (Tailwind 400 shades in the original) */
+.c-sky { color: #38bdf8; }
+.c-blue { color: #60a5fa; }
+.c-green { color: #4ade80; }
+.c-pink { color: #f472b6; }
+.c-purple { color: #c084fc; }
+.c-red { color: #f87171; }
+.c-zinc { color: #a1a1aa; }
+.c-orange { color: #fb923c; }
+.c-amber { color: #fbbf24; }
+
+/* ---------- main ---------- */
+
+.explorer-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.explorer-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  gap: 8px;
+  padding: 16px 24px 17px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.explorer-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.explorer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.explorer-q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 12rem;
+  height: 36px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--input);
+  background: var(--background);
+}
+
+.explorer-q:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+}
+
+.explorer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.explorer-body {
+  padding: 24px;
+}
+
+/* the original's buttons in this page are h-8 (size default) */
+.explorer .btn:not([data-size]) {
+  height: 2rem;
+  padding-inline: 10px;
+}
+
+.explorer-tools .explorer-q {
+  height: 2rem;
+}
+
+.explorer-list {
+  min-width: 0;
+}
+
+.explorer-empty {
+  margin-top: 0;
+  padding: 24px;
+  border: 1px dashed var(--border);
+}
+
+.explorer-empty-actions {
+  margin-top: 16px;
+}
+
+.explorer-empty figure {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 8px;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.explorer-empty figure .i {
+  width: 16px;
+  height: 16px;
+}
+
+.explorer-empty h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.explorer-empty p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* the table */
+
+.explorer-table {
+  border: 1px solid var(--border);
+}
+
+.explorer-table .table {
+  table-layout: fixed;
+}
+
+.explorer-table thead th {
+  background: color-mix(in oklch, var(--muted) 40%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.explorer-table th,
+.explorer-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.explorer-table th:first-child,
+.explorer-table td:first-child {
+  padding-left: 8px;
+}
+
+.explorer-table .col-name {
+  width: auto;
+}
+
+.explorer-table .col-size {
+  width: 6rem;
+}
+
+.explorer-table .col-date {
+  width: 9rem;
+}
+
+.explorer-table th.col-size,
+.explorer-table th.col-date {
+  padding-inline: 16px;
+}
+
+.explorer-table .col-actions {
+  width: 10rem;
+  text-align: right;
+}
+
+.explorer-table th.col-actions {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.explorer-table td.col-size,
+.explorer-table td.col-date {
+  font-weight: 500;
+}
+
+.explorer-table th[aria-sort] .sort-btn,
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sort-btn:hover {
+  color: var(--foreground);
+}
+
+.sort-btn .i {
+  width: 14px;
+  height: 14px;
+}
+
+.sort-btn .i.dim {
+  opacity: 0.4;
+}
+
+.explorer-table tbody tr:hover {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.explorer-table tbody tr[data-state='selected'] {
+  background: var(--muted);
+}
+
+.file-link {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 12px;
+  padding: 4px 8px 4px 0;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a.file-link:hover {
+  background: var(--muted);
+}
+
+.file-link .truncate {
+  min-width: 0;
+}
+
+.file-ico {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-ico .i {
+  width: 20px;
+  height: 20px;
+}
+
+.ico-folder {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+
+.ico-rose {
+  background: rgba(244, 63, 94, 0.1);
+  color: #e11d48;
+}
+
+.ico-emerald {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.ico-sky {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0284c7;
+}
+
+.ico-amber {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.ico-muted {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.explorer-none {
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.explorer-none p {
+  margin: 4px 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.explorer-none p.muted {
+  font-weight: 400;
+}
+
+/* row actions: visible on hover or focus, as the original */
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.row-normal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.explorer-table tbody tr:hover .row-normal,
+.explorer-table tbody tr:focus-within .row-normal {
+  opacity: 1;
+}
+
+.row-normal [data-basket-add] {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .row-normal [data-basket-add] {
+    display: inline-flex;
+  }
+}
+
+.row-basket {
+  display: none;
+}
+
+.row-basket .when-remove {
+  display: none;
+}
+
+.explorer-table tr[data-state='selected'] .row-basket .when-add {
+  display: none;
+}
+
+.explorer-table tr[data-state='selected'] .row-basket .when-remove {
+  display: inline;
+}
+
+#explorer[data-transferring='true'] .row-normal {
+  display: none;
+}
+
+#explorer[data-transferring='true'] .row-basket {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* breadcrumb (Basecoat .breadcrumb, sized like the original) */
+
+.explorer-head .breadcrumb ol {
+  flex-wrap: wrap;
+}
+
+.explorer-head .breadcrumb a,
+.explorer-head .breadcrumb span[aria-current] {
+  font-size: 0.875rem;
+}
+
+.explorer-head .breadcrumb .i {
+  width: 14px;
+  height: 14px;
+}
+
+.explorer-head .breadcrumb a:hover {
+  color: var(--foreground);
+}
+
+/* responsive: on phones only the folder is shown */
+
+@media (max-width: 639px) {
+  .explorer-table .col-date,
+  .explorer-table th:nth-child(3) {
+    display: none;
+  }
+
+  .explorer-body,
+  .explorer-head {
+    padding-inline: 16px;
+  }
+}

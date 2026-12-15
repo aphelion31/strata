@@ -1,0 +1,11 @@
+{# OptionGroupCard: a collapsible card. The header toggles the body; the badge counts changed options. #}
+<details class="card option-group" open>
+  <summary class="option-group-header">
+    <div>
+      <h2>{{ title }}</h2>
+      <p class="hint">{{ description }}</p>
+    </div>
+    <span class="badge" data-variant="outline">{{ changed }} changed</span>
+  </summary>
+  <div class="stack">{{ body|safe }}</div>
+</details>
