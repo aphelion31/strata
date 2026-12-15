@@ -144,13 +144,37 @@ async fn disks(app: &App) -> Result<Vec<String>, String> {
         .call("core/disks", json!({}))
         .await
         .map_err(|e| e.0)?;
-    Ok(v["disks"]
+    let listed: Vec<String> = v["disks"]
         .as_array()
         .into_iter()
         .flatten()
         .filter_map(Value::as_str)
         .map(str::to_string)
-        .collect())
+        .collect();
+    // core/disks also names the usual home folders (Desktop, Music, ...) when they do not
+    // exist, as in a container. Keep only folders rclone can stat.
+    let mut found = Vec::with_capacity(listed.len());
+    for disk in listed {
+        if disk == "/" || is_drive_root(&disk) || disk_exists(app, &disk).await {
+            found.push(disk);
+        }
+    }
+    Ok(found)
+}
+
+async fn disk_exists(app: &App, disk: &str) -> bool {
+    let (parent, name) = match disk.trim_end_matches(['/', '\\']).rsplit_once(['/', '\\']) {
+        Some((parent, name)) if !name.is_empty() => (parent, name),
+        _ => return true,
+    };
+    let parent = if parent.is_empty() { "/" } else { parent };
+    app.rc
+        .call(
+            "operations/stat",
+            json!({ "fs": disk_fs(parent), "remote": name }),
+        )
+        .await
+        .is_ok_and(|v| v["item"]["IsDir"].as_bool() == Some(true))
 }
 
 /// Only a configured remote ("name:") or a listed disk may be browsed or changed.
