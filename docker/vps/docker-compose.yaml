@@ -1,0 +1,41 @@
+# Purpose: Strata (rclone web UI + RC API). Reached only through Orbit at /tools/strata/.
+# Caller: `bun up` in ~/developments/config-docker/orchestrator/strata on vps-circleit; Orbit reverse proxy (http://strata:5572).
+# Dependencies: orbit_orbit-network, image strata:latest (scripts/deploy-vps.sh), .env (RCLONE_RC_USER, RCLONE_RC_PASS), /data/rclone/{config,cache,data}.
+# Main functions: Single service strata. No Traefik labels: strata.circleit.dev is a redirect in cit-traefik/dynamic.
+# Side effects: Remotes live in /data/rclone/config/rclone/rclone.conf. Local files are /data/rclone/data (/data in the container).
+services:
+    strata:
+        image: strata:latest
+        container_name: strata
+        user: "1000:1000"
+        init: true
+        read_only: true
+        cap_drop:
+            - ALL
+        pids_limit: 256
+        security_opt:
+            - no-new-privileges:true
+        env_file:
+            - .env
+        tmpfs:
+            - /tmp
+        volumes:
+            - /data/rclone/config:/config
+            - /data/rclone/cache:/cache
+            - /data/rclone/data:/data
+        networks:
+            orbit-network:
+                aliases:
+                    - strata
+        restart: unless-stopped
+        mem_limit: 1g
+        logging:
+            driver: json-file
+            options:
+                max-size: "10m"
+                max-file: '3'
+
+networks:
+    orbit-network:
+        name: orbit_orbit-network
+        external: true

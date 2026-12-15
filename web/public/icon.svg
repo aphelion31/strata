@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Strata mark: an ivory planet cut by three bands of rock, on an umber field. -->
+  <defs><clipPath id="p"><circle cx="32" cy="33" r="19"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#5B4636"/>
+  <circle cx="32" cy="33" r="19" fill="#F5EFE4"/>
+  <g clip-path="url(#p)" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round">
+    <path d="M10 25c7-3 14 3 22 0s15-3 22 0"/>
+    <path d="M10 34c7-3 14 3 22 0s15-3 22 0"/>
+    <path d="M10 43c7-3 14 3 22 0s15-3 22 0"/>
+  </g>
+  <circle cx="32" cy="33" r="19" stroke="#0A0A0A" stroke-width="2.5"/>
+</svg>

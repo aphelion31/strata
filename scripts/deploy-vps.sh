@@ -1,0 +1,58 @@
+#!/bin/sh
+# Purpose: Build the Strata image on the VPS in Docker and swap it into the running stack.
+# Caller: Operators on a workstation, `sh scripts/deploy-vps.sh [git-ref]`.
+# Dependencies: git, ssh access to the VPS, Docker with BuildKit on the VPS.
+# Main functions: Ship a source archive, guard on free memory, build strata:<rev>, keep strata:prev, recreate, health check.
+# Side effects: Retags strata:latest on the VPS (previous image at strata:prev) and recreates the strata container.
+set -eu
+
+ref=${1:-HEAD}
+host=${STRATA_VPS_HOST:-vps-circleit}
+min_free_mb=${STRATA_BUILD_MIN_FREE_MB:-2000}
+stack=${STRATA_VPS_STACK:-/home/circleit/developments/config-docker/orchestrator/strata}
+
+case "$min_free_mb" in *[!0-9]*) echo 'STRATA_BUILD_MIN_FREE_MB must be a number' >&2; exit 2 ;; esac
+case "$stack" in /*) ;; *) echo 'STRATA_VPS_STACK must be an absolute path' >&2; exit 2 ;; esac
+case "$stack" in *[!A-Za-z0-9/._-]*) echo 'STRATA_VPS_STACK has unsupported characters' >&2; exit 2 ;; esac
+
+cd "$(git rev-parse --show-toplevel)"
+rev=$(git rev-parse --short "$ref")
+run() { ssh -o ControlMaster=no -o ControlPath=none -o BatchMode=yes "$host" "$@"; }
+
+echo "shipping $rev to $host"
+git archive --format=tar.gz "$ref" | run 'rm -rf "$HOME/.cache/strata-build/src" && mkdir -p "$HOME/.cache/strata-build/src" && tar -xzf - -C "$HOME/.cache/strata-build/src"'
+
+run sh -s -- "$rev" "$min_free_mb" "$stack" <<'REMOTE'
+set -eu
+rev=$1 min_free_mb=$2 stack=$3
+
+free_mb=$(awk '/^MemAvailable:/ {print int($2 / 1024)}' /proc/meminfo)
+if [ "$free_mb" -lt "$min_free_mb" ]; then
+  echo "only ${free_mb} MB of memory available, need ${min_free_mb} MB. Nothing was changed." >&2
+  exit 3
+fi
+
+cd "$HOME/.cache/strata-build/src"
+DOCKER_BUILDKIT=1 docker build --quiet --tag "strata:$rev" . >/dev/null
+if docker image inspect strata:latest >/dev/null 2>&1; then
+  docker tag strata:latest strata:prev
+fi
+docker tag "strata:$rev" strata:latest
+
+cd "$stack"
+docker compose up --detach --force-recreate >/dev/null 2>&1
+state=starting
+i=0
+while [ "$i" -lt 30 ]; do
+  state=$(docker inspect strata --format '{{.State.Health.Status}}' 2>/dev/null || echo missing)
+  [ "$state" = healthy ] && break
+  i=$((i + 1))
+  sleep 2
+done
+echo "image strata:$rev"
+echo "health $state"
+if [ "$state" != healthy ]; then
+  echo 'Strata did not become healthy. Restore with: docker tag strata:prev strata:latest && docker compose up -d --force-recreate' >&2
+  exit 4
+fi
+REMOTE
