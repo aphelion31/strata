@@ -6,6 +6,28 @@
 // Page-specific behaviour (upload picker, explorer selection, ...) belongs in the page's own
 // template as data attributes handled here, or in a small block below marked with the page name.
 
+// Inkfolk portraits for remotes named by email (Google Drive accounts). Templates mark them with
+// <span class="portrait" data-portrait="name">; the portrait is generated here, from the name, so nothing
+// leaves the page. Without inkfolk.min.js the markers stay empty and the name shows alone.
+const portraits = new Map();
+function paintPortraits(root) {
+  if (!window.inkfolk || !root.querySelectorAll) return;
+  root.querySelectorAll('[data-portrait]:not([data-painted])').forEach((el) => {
+    const seed = el.dataset.portrait.trim().toLowerCase().slice(0, 128);
+    if (!seed) return;
+    if (!portraits.has(seed)) portraits.set(seed, window.inkfolk.createAvatarDataUri({ style: 'folk', seed, size: 96, motion: false }));
+    const img = document.createElement('img');
+    img.alt = '';
+    img.width = 20;
+    img.height = 20;
+    img.src = portraits.get(seed);
+    el.replaceChildren(img);
+    el.dataset.painted = '';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => paintPortraits(document));
+document.body.addEventListener('htmx:load', (event) => paintPortraits(event.detail.elt));
+
 const toast = (message, variant) =>
   document.getElementById('toasts')?.toast({ title: message, category: variant === 'error' ? 'error' : 'success' });
 
