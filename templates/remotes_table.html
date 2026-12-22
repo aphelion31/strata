@@ -28,7 +28,7 @@
       <tbody>
         {% for row in rows %}
         <tr class="remote-row" data-href="{{ row.name_url }}">
-          <td><a class="remote-name" href="{{ row.name_url }}">{{ row.name }}</a></td>
+          <td>{% if row.name.contains("@") %}<span class="portrait" data-portrait="{{ row.name }}" aria-hidden="true"></span>{% endif %}<a class="remote-name" href="{{ row.name_url }}">{{ row.name }}</a></td>
           <td><span class="mono quiet">{{ row.kind }}</span></td>
           <td class="usage-cell">
             {% if row.usage_mode == "load" %}

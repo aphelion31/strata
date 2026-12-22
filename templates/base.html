@@ -16,6 +16,9 @@
   {% endif %}
   <script defer src="{{ shell.base }}/static/htmx.min.js?v={{ shell.assets }}"></script>
   <script defer src="{{ shell.base }}/static/basecoat.min.js?v={{ shell.assets }}"></script>
+  {% if shell.section == "remotes" || shell.section == "dashboard" %}
+  <script defer src="{{ shell.base }}/static/inkfolk.min.js?v={{ shell.assets }}"></script>
+  {% endif %}
   <script defer src="{{ shell.base }}/static/app.js?v={{ shell.assets }}"></script>
   {% if !shell.section.is_empty() %}
   <script defer src="{{ shell.base }}/static/page-{{ shell.section }}.js?v={{ shell.assets }}"></script>
