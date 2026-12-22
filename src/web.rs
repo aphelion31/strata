@@ -243,6 +243,11 @@ const ASSETS: &[(&str, &str, &str)] = &[
         include_str!("../static/vendor/htmx.min.js"),
     ),
     (
+        "inkfolk.min.js",
+        "text/javascript; charset=utf-8",
+        include_str!("../static/vendor/inkfolk.min.js"),
+    ),
+    (
         "strata-mark.svg",
         "image/svg+xml; charset=utf-8",
         include_str!("../static/strata-mark.svg"),

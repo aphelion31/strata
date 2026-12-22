@@ -24,7 +24,7 @@
             {% for item in attention.items %}
             {% if loop.index <= 3 %}
             <div class="attention-item">
-              <p class="attention-title">{{ item.title }}</p>
+              <p class="attention-title">{% if card.title == "Remotes" && item.title.contains("@") %}<span class="portrait" data-portrait="{{ item.title }}" aria-hidden="true"></span>{% endif %}{{ item.title }}</p>
               {% if !item.meta.is_empty() %}<p class="quiet">{{ item.meta }}</p>{% endif %}
               <p class="quiet">{{ item.description }}</p>
             </div>
