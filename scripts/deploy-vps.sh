@@ -1,7 +1,7 @@
 #!/bin/sh
-# Purpose: Build the Strata image on the VPS in Docker and swap it into the running stack.
+# Purpose: Build the Strata image on the VPS with Kiri Forge and swap it into the running stack.
 # Caller: Operators on a workstation, `sh scripts/deploy-vps.sh [git-ref]`.
-# Dependencies: git, ssh access to the VPS, Docker with BuildKit on the VPS.
+# Dependencies: git, ssh access to the VPS, Docker and Kiri Forge (kfg) on the VPS.
 # Main functions: Ship a source archive, guard on free memory, build strata:<rev> (Cargo jobs capped, log in ~/deploy-logs), keep strata:prev, recreate, health check.
 # Side effects: Retags strata:latest on the VPS (previous image at strata:prev) and recreates the strata container.
 set -eu
@@ -37,7 +37,7 @@ fi
 cd "$HOME/.cache/strata-build/src"
 # Capped Cargo jobs so the build never starves the other stacks on the VPS.
 mkdir -p "$HOME/deploy-logs"
-DOCKER_BUILDKIT=1 docker build --build-arg CARGO_BUILD_JOBS="$jobs" --tag "strata:$rev" . >"$HOME/deploy-logs/strata-build-$rev.log" 2>&1 \
+nice -n 10 kfg build --standalone --load --build-arg CARGO_BUILD_JOBS="$jobs" --tag "strata:$rev" . >"$HOME/deploy-logs/strata-build-$rev.log" 2>&1 \
   || { echo "build failed, see ~/deploy-logs/strata-build-$rev.log" >&2; exit 5; }
 if docker image inspect strata:latest >/dev/null 2>&1; then
   docker tag strata:latest strata:prev
