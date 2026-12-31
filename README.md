@@ -136,7 +136,7 @@ Strata reads everything from the environment ([`src/config.rs`](src/config.rs)).
 
 </div>
 
-- **Build on the VPS.** [`scripts/deploy-vps.sh`](scripts/deploy-vps.sh) `[git-ref]` ships the source archive to the VPS, builds the `strata:<rev>` image in Docker with capped `CARGO_BUILD_JOBS`, refuses to start when memory is short, keeps the previous image as `strata:prev`, recreates the container and checks its health. Read the script header before you run it. Do not run release builds on a workstation.
+- **Build on the VPS.** [`scripts/deploy-vps.sh`](scripts/deploy-vps.sh) `[git-ref]` ships the source archive to the VPS, builds the `strata:<rev>` image with Kiri Forge and capped `CARGO_BUILD_JOBS`, refuses to start when memory is short, keeps the previous image as `strata:prev`, recreates the container and checks its health. Read the script header before you run it. Do not run release builds on a workstation.
 - **Compose.** [`docker/vps/docker-compose.yaml`](docker/vps/docker-compose.yaml) runs one `strata` service on the external Orbit network, read-only with dropped capabilities, `mem_limit: 1g`. Remotes live in a mounted rclone config volume, and credentials come from `.env`.
 - **Image.** The [`Dockerfile`](Dockerfile) compiles `strata` in a Rust stage and copies it onto the `rclone/rclone` image. It sets `STRATA_BIND=0.0.0.0:5572` and listens on port 5572.
 - **Orbit embedding.** Orbit serves Strata at `https://orbit.circleit.dev/tools/strata/`. Orbit strips the prefix and injects the basic auth credentials, and Strata runs with `STRATA_BASE_PATH=/tools/strata` so its links keep the prefix.

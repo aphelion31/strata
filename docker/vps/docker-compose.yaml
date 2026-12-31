@@ -5,7 +5,12 @@
 # Side effects: Remotes live in /data/rclone/config/rclone/rclone.conf. Local files are /data/rclone/data (/data in the container).
 services:
     strata:
-        image: strata:latest
+        image: ${STRATA_IMAGE:-strata:latest}
+        # Source is put here by scripts/deploy-vps.sh. Build with `kfg-compose-build strata`.
+        build:
+            context: /home/circleit/.cache/strata-build/src
+            args:
+                CARGO_BUILD_JOBS: ${CARGO_BUILD_JOBS:-2}
         container_name: strata
         user: "1000:1000"
         init: true
