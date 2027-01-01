@@ -14,7 +14,7 @@
   <a href="https://github.com/aphelion31/strata/releases/latest"><img src="https://img.shields.io/github/v/release/aphelion31/strata?style=flat-square&amp;logo=github" alt="Release"></a>
   <a href="https://github.com/aphelion31/strata/commits/develop"><img src="https://img.shields.io/github/last-commit/aphelion31/strata/develop?style=flat-square&amp;logo=github" alt="Last Commit"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/backend-Rust%20(axum%20%2B%20tokio)-orange?style=flat-square&amp;logo=rust" alt="Rust"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-lightgrey?style=flat-square" alt="License"></a>
 </p>
 
 </div>
@@ -196,6 +196,6 @@ The UI is a port of [rclone/rclone-web](https://github.com/rclone/rclone-web), M
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright 2026 Aphelion Cordova. Licensed under the [Apache License 2.0](LICENSE). Releases published before this change remain available under the MIT License.
 
 </div>
