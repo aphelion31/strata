@@ -9,7 +9,7 @@ version = "1.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
-repository = "https://github.com/aphelion31/strata"
+repository = "https://github.com/aphelionhq/strata"
 
 [dependencies]
 anyhow = "1"

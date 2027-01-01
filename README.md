@@ -10,9 +10,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/aphelion31/strata/actions/workflows/ci.yml"><img src="https://github.com/aphelion31/strata/actions/workflows/ci.yml/badge.svg?branch=develop" alt="CI"></a>
-  <a href="https://github.com/aphelion31/strata/releases/latest"><img src="https://img.shields.io/github/v/release/aphelion31/strata?style=flat-square&amp;logo=github" alt="Release"></a>
-  <a href="https://github.com/aphelion31/strata/commits/develop"><img src="https://img.shields.io/github/last-commit/aphelion31/strata/develop?style=flat-square&amp;logo=github" alt="Last Commit"></a>
+  <a href="https://github.com/aphelionhq/strata/actions/workflows/ci.yml"><img src="https://github.com/aphelionhq/strata/actions/workflows/ci.yml/badge.svg?branch=develop" alt="CI"></a>
+  <a href="https://github.com/aphelionhq/strata/releases/latest"><img src="https://img.shields.io/github/v/release/aphelionhq/strata?style=flat-square&amp;logo=github" alt="Release"></a>
+  <a href="https://github.com/aphelionhq/strata/commits/develop"><img src="https://img.shields.io/github/last-commit/aphelionhq/strata/develop?style=flat-square&amp;logo=github" alt="Last Commit"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/backend-Rust%20(axum%20%2B%20tokio)-orange?style=flat-square&amp;logo=rust" alt="Rust"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License"></a>
 </p>
@@ -21,8 +21,8 @@
 
 <div align="center">
 
-  <a href="https://github.com/aphelion31/strata/releases/download/readme-assets/strata-demo.mp4">
-    <img src="https://github.com/aphelion31/strata/releases/download/readme-assets/strata-demo.webp" alt="Strata demo: Dashboard, Explorer copy to Transfers, Remotes, Settings and dark mode" width="900">
+  <a href="https://github.com/aphelionhq/strata/releases/download/readme-assets/strata-demo.mp4">
+    <img src="https://github.com/aphelionhq/strata/releases/download/readme-assets/strata-demo.webp" alt="Strata demo: Dashboard, Explorer copy to Transfers, Remotes, Settings and dark mode" width="900">
   </a>
 
   <p><em>Strata demo with fake data, about 34 seconds. Click the preview to watch the full 1280×800 MP4.</em></p>
